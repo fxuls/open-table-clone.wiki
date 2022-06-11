@@ -130,7 +130,7 @@ As a user, I want to be able to use unique review links to leave reviews for my 
 
 As a user, I want the ability to favorite restaurants that I enjoy.
 
-* When I am on viewing a restaurant's page, there is a "Favorite" button on the top right of the page.
+* When I am viewing a restaurant's page, there is a "Favorite" button on the top right of the page.
   * When I click on the "Favorite" button:
     * As an unauthenticated user:
       * I want to be redirected to the login page so that I am able to save my favorite restaurants.
