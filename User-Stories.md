@@ -114,4 +114,6 @@ As a user, I want to see the ratings of restaurants and read the reviews.
     * I only want to see reviews that have written text from the reviewer
     * It is not required, but I would like to be able to order the reviews by rating
 
+* After I have
+
 ## Favorites
