@@ -106,4 +106,12 @@ As a user, when I click on a reservation time slot button, I want to be taken to
 
 ## Ratings/Reviews
 
+As a user, I want to see the ratings of restaurants and read the reviews.
+
+* When I click reviews or scroll to the bottom on a restaurant page:
+  * I want to see a summary of all the reviews, showing the overall rating statistics.
+  * I want to see a list of all the reviews left for this restaurant.
+    * I only want to see reviews that have written text from the reviewer
+    * It is not required, but I would like to be able to order the reviews by rating
+
 ## Favorites
