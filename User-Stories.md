@@ -103,6 +103,8 @@ As a user, when I click on a reservation time slot button, I want to be taken to
       * So that the name from my account is automatically used for the reservation
       * Instead, I want to see my name displayed
     * I want the phone number and email fields to be filled in and uneditable if the values exist on my account.
+* When I successfully create a reservation, I would like to be given a unique link that allows me to leave a review for the visit.
+  * The details of the reservation that I just created should be associated with this unique link.
 
 ## Ratings/Reviews
 
@@ -111,9 +113,17 @@ As a user, I want to see the ratings of restaurants and read the reviews.
 * When I click reviews or scroll to the bottom on a restaurant page:
   * I want to see a summary of all the reviews, showing the overall rating statistics.
   * I want to see a list of all the reviews left for this restaurant.
-    * I only want to see reviews that have written text from the reviewer
-    * It is not required, but I would like to be able to order the reviews by rating
+    * I only want to see reviews that have written text from the reviewer.
+    * It is not required, but I would like to be able to order the reviews by rating.
 
-* After I have
+As a user, I want to be able to use unique review links to leave reviews for my reservations.
+* When I click a unique review link given to me after I create a reservation:
+  * I should be taken to a form where I can fill in my ratings for each category, an optional text field for info, and what name the review should be displayed under.
+  * I don't want to have to input anything about which restaurant or time I went
+* When I submit the review:
+  * I want to be thanked for my review.
+  * I want to be redirected to the restaurant reviews and have them sorted by new
+    * So I can see my newly created review
+  * I want the unique review link I used to be made invalid so another review can't be left.
 
 ## Favorites
