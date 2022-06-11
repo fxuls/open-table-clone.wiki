@@ -104,6 +104,6 @@ As a user, when I click on a reservation time slot button, I want to be taken to
       * Instead I want to see my name displayed
     * I want the phone number and email fields to be filled in and uneditable if the values exist on my account.
 
-## Ratings/reviews
+## Ratings/Reviews
 
 ## Favorites
