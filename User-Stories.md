@@ -101,7 +101,7 @@ As a user, when I click on a reservation time slot button, I want to be taken to
   * As an authenticated user:
     * I want to not see a first or last name box
       * So that the name from my account is automatically used for the reservation
-      * Instead I want to see my name displayed
+      * Instead, I want to see my name displayed
     * I want the phone number and email fields to be filled in and uneditable if the values exist on my account.
 
 ## Ratings/Reviews
