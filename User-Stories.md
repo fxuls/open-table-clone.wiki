@@ -127,3 +127,18 @@ As a user, I want to be able to use unique review links to leave reviews for my 
   * I want the unique review link I used to be made invalid so another review can't be left.
 
 ## Favorites
+
+As a user, I want the ability to favorite restaurants that I enjoy.
+
+* When I am on viewing a restaurant's page, there is a "Favorite" button on the top right of the page.
+  * When I click on the "Favorite" button:
+    * As an unauthenticated user:
+      * I want to be redirected to the login page so that I am able to save my favorite restaurants.
+    * As an authenticated user:
+      * I want the button to change color and the text of the button to "Favorited" to indicated that I have favorited this restaurant.
+
+As a registered and authenticated user, I want to be able to access a list of my favorite restaurants
+
+* When on any page:
+  * I would like to be able to access my favorites via an option on a drop down menu in the navigation bar.
+    * So that when clicked, I am redirected to a list of my favorite restaurants.
