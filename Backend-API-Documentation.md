@@ -518,7 +518,7 @@ Creates and returns a new reservation.
       "timeslot_id": 25,
       "day": "31-may-2006",
       "special_request": "Please give the lobster a helicopter tour of the city prior to it being cooked.",
-      "": ""
+      "review_link": "/reviews/kawjdnawdnkn29ajkwd"
     }
     ```
 
