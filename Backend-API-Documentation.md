@@ -482,3 +482,25 @@ Get a list of all the possible occasions
        ]
     }
     ```
+
+# Reservations
+
+## Create a Reservation
+Creates and returns a new reservation.
+
+- Require Authentication: `false`
+- Request
+  - Method: `POST`
+  - URL: `/restaurants/:restaurantId/reservations`
+  - Headers:
+    - Content-Type: `application/json`
+  - Body:
+    ```json
+    {
+      "party_size": 2,
+      "timeslot_id": 25,
+      "day": "25-May-1993",
+      "special_request": "Please give the lobster a helicopter tour of the city prior to it being cooked.",
+      "occasion_id": 3
+    }
+    ```
