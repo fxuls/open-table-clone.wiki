@@ -298,6 +298,6 @@ Returns the details of a user specified by its id.
       "zip_code": 15237,
       "reservation_notes": "Please inform staff of food allergies",
       "preview_image_url": "/images/j29a920ldnd0.png"
-    }
+    }]
   }
   ```
