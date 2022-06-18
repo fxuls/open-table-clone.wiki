@@ -563,3 +563,458 @@ Creates and returns a new reservation.
       "status_code": 400
     }
     ```
+
+# Favorites
+
+## Get User's Favorite Restaurants
+
+Returns the list of a User's favorited restaurants.
+
+* Require authentication: `True`
+* Request
+  * Method: `GET`
+  * URL: `/my/favorites`
+  * Body: `none`
+
+* Successful Response
+  * Status Code: `200`
+  * Headers:
+    * Content-Type: `application/json`
+  * Body:
+
+  ```json
+  {
+    "restaurants": [
+        {
+          "id": 1,
+          "url": "restaurant-name-location",
+          "name": "McDonald's",
+          "cuisine": "Fast Food",
+          "rating": 2.5,
+          "location": {
+            "city": "Dallas",
+            "state": "Texas",
+            "timezone": "GMT-5"
+          },
+          "preview_image_url": "dbhost.image3456.jpg"
+        }
+    ]
+  }
+  ```
+
+## Add a Restaurant to User's Favorites
+
+Adds a Restaurant to User's Favorites
+
+* Require authentication: `True`
+* Request
+  * Method: `POST`
+  * URL: `/my/favorites`
+  * Headers: `application/json`
+  * Body:
+
+ ```json
+    {
+      "restaurant_id": 1
+    }
+```
+
+* Successful Response
+  * Status Code: `200`
+  * Headers:
+    * Content-Type: `application/json`
+  * Body:
+
+ ```json
+    {
+      "id": 1,
+      "user_id": 1,
+      "restaurant_id": 1
+    }
+```
+
+* Error response: Couldn't find a Restaurant with the specified id
+  * Status Code: `404`
+  * Headers:
+    * `Content-Type: application/json`
+  * Body:
+
+```json
+{
+  "message": "Restaurant couldn't be found",
+  "statusCode": 404
+}
+```
+
+## Remove a Restaurant from the User's Favorites
+
+Removes a Restaurant from the User's Favorites
+
+* Require authentication: `True`
+* Request
+  * Method: `DELETE`
+  * URL: `/my/favorites/:restaurantId`
+  * Body: `none`
+
+* Successful Response
+  * Status Code: `200`
+  * Headers:
+    * Content-Type: `application/json`
+  * Body:
+
+ ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+```
+
+* Error response: Couldn't find a Restaurant with the specified id
+  * Status Code: `404`
+  * Headers:
+    * `Content-Type: application/json`
+  * Body:
+
+```json
+{
+  "message": "Restaurant couldn't be found in favorites",
+  "statusCode": 404
+}
+```
+
+# Ratings/Reviews
+
+## Get User's Ratings and Reviews
+
+Returns the User's Ratings and Reviews.
+
+* Require authentication: `True`
+* Request
+  * Method: `GET`
+  * URL: `/my/reviews`
+  * Body: `none`
+
+* Successful Response
+  * Status Code: `200`
+  * Headers:
+    * Content-Type: `application/json`
+  * Body:
+
+  ```json
+  {
+    "reviews": [
+        {
+          "id": 1,
+          "user_id": 1,
+          "restaurant": {
+            "id": 1,
+            "name": "Amelia's Bakery",
+            "url": "amelias-bakery-dallas",
+            "cuisine_type": "Baked Goods",
+            "location": {
+              "city": "Dallas",
+              "state": "Texas",
+              "timezone": "GMT-5"
+            },
+          },
+          "overall_rating": 2,
+          "food_rating": 3,
+          "service_rating": 1,
+          "ambience_rating": 1,
+          "value_rating": 2,
+          "review_text": "It was really underwhelming, but the food was okay."
+        }
+    ]
+  }
+  ```
+
+## Get all Ratings and Reviews of a Restaurant
+
+Returns the Ratings and Reviews of a Restaurant specified by its id.
+
+* Require authentication: `False`
+* Request
+  * Method: `GET`
+  * URL: `/restaurants/:restaurantId/reviews`
+  * Body: `none`
+
+* Successful Response
+  * Status Code: `200`
+  * Headers:
+    * Content-Type: `application/json`
+  * Body:
+
+  ```json
+  {
+    "reviews": [
+        {
+            "id": 1,
+            "user": {
+                "id": 1,
+                "first_name": "John",
+                "last_name": "Doe",
+                "location": {
+                    "city": "Dallas",
+                    "state": "Texas",
+                    "timezone": "GMT-5"
+                }
+            },
+            "restaurant_id": 1,
+            "overall_rating": 2,
+            "food_rating": 3,
+            "service_rating": 1,
+            "ambience_rating": 1,
+            "value_rating": 2,
+            "review_text": "It was really underwhelming, but the food was okay."
+        }
+    ]
+  }
+  ```
+
+  * Error response: Couldn't find a Restaurant with the specified id
+  * Status Code: `404`
+  * Headers:
+    * `Content-Type: application/json`
+  * Body:
+
+```json
+{
+  "message": "Restaurant couldn't be found",
+  "statusCode": 404
+}
+```
+
+## Get details of a Review by Id
+
+Returns the details of a Review with the specified id
+
+* Require authentication: `False`
+* Request
+  * Method: `GET`
+  * URL: `/reviews/:reviewId`
+  * Body: `none`
+
+* Successful Response
+  * Status Code: `200`
+  * Headers:
+    * Content-Type: `application/json`
+  * Body:
+
+  ```json
+  {
+    "id": 1,
+    "user": {
+        "id": 1,
+        "first_name": "John",
+        "last_name": "Doe",
+        "location": {
+            "city": "Dallas",
+            "state": "Texas",
+            "timezone": "GMT-5"
+        }
+    },
+    "restaurant": {
+        "id": 1,
+        "name": "Amelia's Bakery",
+        "url": "amelias-bakery-dallas",
+        "cuisine_type": "Baked Goods",
+        "location": {
+            "city": "Dallas",
+            "state": "Texas",
+            "timezone": "GMT-5"
+        },
+    },
+    "overall_rating": 2,
+    "food_rating": 3,
+    "service_rating": 1,
+    "ambience_rating": 1,
+    "value_rating": 2,
+    "review_text": "It was really underwhelming, but the food was okay."
+  }
+  ```
+
+* Error response: Couldn't find a Review with the specified id
+  * Status Code: `404`
+  * Headers:
+    * `Content-Type: application/json`
+  * Body:
+
+```json
+{
+  "message": "Review couldn't be found",
+  "statusCode": 404
+}
+```
+
+## Create a Review
+
+Creates and Returns a new Review
+
+* Require authentication: `True`
+* Request
+  * Method: `POST`
+  * URL: `/reviews`
+  * Headers: `application/json`
+  * Body:
+
+ ```json
+    {
+      "restaurant_id": 1,
+      "overall_rating": 2,
+      "food_rating": 3,
+      "service_rating": 1,
+      "ambience_rating": 1,
+      "value_rating": 2,
+      "review_text": "It was really underwhelming, but the food was okay."
+    }
+```
+
+* Successful Response
+  * Status Code: `200`
+  * Headers:
+    * Content-Type: `application/json`
+  * Body:
+
+ ```json
+    {
+      "id": 1,
+      "user_id": 1,
+      "restaurant_id": 1,
+      "overall_rating": 2,
+      "food_rating": 3,
+      "service_rating": 1,
+      "ambience_rating": 1,
+      "value_rating": 2,
+      "review_text": "It was really underwhelming, but the food was okay."
+    }
+```
+
+* Error response: Body validation errors
+  * Status Code: 400
+  * Headers:
+    * `Content-Type: application/json`
+  * Body:
+
+    ```json
+    {
+      "message": "Validation error",
+      "statusCode": 400,
+      "errors": {
+        "restaurant": "A restaurant with that id does not exist",
+        "overall_rating": "An overall rating is required",
+        "*_rating": "Rating must be an integer between 0 and 5"
+      }
+    }
+    ```
+
+## Edit a Review
+
+Updates and Returns a User's Review with the specified id
+
+* Require authentication: `True`
+* Require proper authorization: Review must belong to the current user
+* Request
+  * Method: `POST`
+  * URL: `/reviews/:reviewId`
+  * Headers: `application/json`
+  * Body:
+
+ ```json
+    {
+      "restaurant_id": 1,
+      "overall_rating": 2,
+      "food_rating": 3,
+      "service_rating": 1,
+      "ambience_rating": 1,
+      "value_rating": 2,
+      "review_text": "It was really underwhelming, but the food was okay."
+    }
+```
+
+* Successful Response
+  * Status Code: `200`
+  * Headers:
+    * Content-Type: `application/json`
+  * Body:
+
+ ```json
+    {
+      "id": 1,
+      "user_id": 1,
+      "restaurant_id": 1,
+      "overall_rating": 2,
+      "food_rating": 3,
+      "service_rating": 1,
+      "ambience_rating": 1,
+      "value_rating": 2,
+      "review_text": "It was really underwhelming, but the food was okay."
+    }
+```
+
+* Error response: Couldn't find a Review with the specified id
+  * Status Code: `404`
+  * Headers:
+    * `Content-Type: application/json`
+  * Body:
+
+```json
+{
+  "message": "Review couldn't be found",
+  "statusCode": 404
+}
+```
+
+* Error response: Body validation errors
+  * Status Code: `400`
+  * Headers:
+    * `Content-Type: application/json`
+  * Body:
+
+    ```json
+    {
+      "message": "Validation error",
+      "statusCode": 400,
+      "errors": {
+        "restaurant": "A restaurant with that id does not exist",
+        "overall_rating": "An overall rating is required",
+        "*_rating": "Rating must be an integer between 0 and 5"
+      }
+    }
+    ```
+
+## Delete a Review
+
+Deletes a Review posted by the User specified by id
+
+* Require authentication: `True`
+* Require proper authorization: Review must belong to the current user
+* Request
+  * Method: `DELETE`
+  * URL: `/reviews/:reviewId`
+  * Body: `none`
+
+* Successful Response
+  * Status Code: `200`
+  * Headers:
+    * `Content-Type: application/json`
+  * Body:
+
+ ```json
+    {
+      "message": "Successfully deleted review",
+      "statusCode": 200
+    }
+```
+
+* Error response: Couldn't find a Review with the specified id
+  * Status Code: `404`
+  * Headers:
+    * `Content-Type: application/json`
+  * Body:
+
+```json
+{
+  "message": "Review couldn't be found in favorites",
+  "statusCode": 404
+}
+```
