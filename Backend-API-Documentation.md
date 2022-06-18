@@ -418,3 +418,38 @@ Get all restaurants who's cuisine id matches the specified cuisineId.
     ]
   }
   ```
+
+# Cuisine Types
+
+## Get all Cuisine Types
+
+Returns all cuisine types and their ids.
+
+- Require authentication: `false`
+- Request
+  - Method: `GET`
+  - URL: `/cuisines`
+  - Body: `none`
+
+- Successful Response
+  - Status Code: `200`
+  - Headers:
+    - Content-Type: `application/json`
+  - Body:
+  ```json
+  {
+    "cuisines": [
+      {
+        "id": 1,
+        "type": "Mexican"
+      },
+      {
+        "id": 2,
+        "type": "American"
+      },
+      {
+        "id": 3,
+        "type": "Chinese"
+      },
+  }
+  ```
