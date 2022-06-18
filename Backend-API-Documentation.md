@@ -348,8 +348,7 @@ Returns the details of a restaurant specified by its id.
       "reservation_notes": "If you require special seating please let us know when you place your reservation.",
       "preview_image_url": "/images/j29a920ldnd0.png",
       "rating": 4.4,
-      "images": [ "/images/j29a920ldnd0.png", "/images/jjoaiw29.jpg", "/images/jsaowoo929.png"
-      ]
+      "images": [ "/images/j29a920ldnd0.png", "/images/jjoaiw29.jpg", "/images/jsaowoo929.png" ]
     }
     ```
 
