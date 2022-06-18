@@ -455,3 +455,31 @@ Returns all cuisine types and their ids.
       }]
   }
   ```
+
+# Occasions
+
+## Get all Occasions
+Get a list of all the possible occasions
+
+- Require Authentication: `false`
+- Request
+  - Method: `GET`
+  - URL: `/occasions`
+  - Body: `none`
+
+- Successful Response
+  - Status Code: `200`
+  - Headers: 
+    - Content-Type: `application/json`
+  - Body:
+    ```json
+    {
+      "occasions": [
+        "Birthday",
+        "Anniversary",
+        "Date night",
+        "Business meal",
+        "Celebration"
+       }]
+    }
+    ```
