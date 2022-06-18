@@ -846,6 +846,54 @@ Returns the details of a Review with the specified id
 }
 ```
 
+## Get Reservation details to use in a Review with the Review Link
+
+Returns the details of a Reservation to use in a Review with the specified Review Link URL
+
+* Require authentication: `False`
+* Request
+  * Method: `GET`
+  * URL: `/reviews/:reviewLinkUrl`
+  * Body: `none`
+
+* Successful Response
+  * Status Code: `200`
+  * Headers:
+    * Content-Type: `application/json`
+  * Body:
+
+  ```json
+  {
+    "user": {
+        "id": 1,
+        "first_name": "John",
+        "last_name": "Doe",
+    },
+    "restaurant": {
+        "id": 1,
+        "name": "Amelia's Bakery",
+        "location": {
+              "city": "Dallas",
+              "state": "Texas",
+              "timezone": "GMT-5"
+        },
+    }
+  }
+  ```
+
+  * Error response: Couldn't find a Reservation with the specified review link
+  * Status Code: `404`
+  * Headers:
+    * `Content-Type: application/json`
+  * Body:
+
+```json
+{
+  "message": "Reservation couldn't be found",
+  "statusCode": 404
+}
+```
+
 ## Create a Review
 
 Creates and Returns a new Review
@@ -996,7 +1044,7 @@ Deletes a Review posted by the User specified by id
 * Successful Response
   * Status Code: `200`
   * Headers:
-    * `Content-Type: application/json`
+    * Content-Type: `application/json`
   * Body:
 
  ```json
@@ -1009,7 +1057,7 @@ Deletes a Review posted by the User specified by id
 * Error response: Couldn't find a Review with the specified id
   * Status Code: `404`
   * Headers:
-    * `Content-Type: application/json`
+    * Content-Type: `application/json`
   * Body:
 
 ```json
