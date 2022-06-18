@@ -273,7 +273,7 @@ Returns the details of a user specified by its id.
   - Body:
   ```json
   {
-    restaurants: [
+    "restaurants": [
     {
       "id": 1,
       "name": "Amelia's Bakery",
