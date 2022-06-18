@@ -243,3 +243,61 @@ Returns the details of a user specified by its id.
     }
   }
   ```
+
+- Errors Response: Couldn't find a User with the specified id
+  - Status Code: `404`
+  - Headers:
+    - Content-Type: `application/json`
+  - Body:
+    ```json
+    {
+      "message": "User couldn't be found",
+      "status_code": 404
+    }
+    ```
+
+# Restaurants
+
+## Get all Restaurants
+
+- Require authentication: `false`
+- Request
+  - Method: `GET`
+  - URL: `/restaurants`
+  - Body: `none`
+
+- Successful Response
+  - Status Code: `200`
+  - Headers:
+    - Content-Type: `application/json`
+  - Body:
+  ```json
+  {
+    restaurants: [
+    {
+      "id": 1,
+      "name": "Amelia's Bakery",
+      "url": "amelias-bakery",
+      "cuisine_type": "Baked Goods"
+      "location": {
+        "city": "Dallas",
+        "state": "Texas",
+        "timezone": "GMT-5"
+      },
+      "opening_time": "11am",
+      "closing_time": "8pm",
+      "price": 2,
+      "capacity": 40,
+      "address_line_1": "123 Main Street",
+      "address_line_2": "",
+      "location": {
+        "city": "Pittsburgh",
+        "state": "Pennsylvania",
+        "timezone": "GMT-4"
+      },
+      "zip_code": 15237,
+      "reservation_notes": "Please inform staff of food allergies",
+      "preview_image_url": "/images/j29a920ldnd0.png"
+    }
+  }
+  ```
