@@ -65,7 +65,7 @@ Returns information about the current user that is logged in.
     "location": {
       "city": "Dallas",
       "state": "Texas",
-      "timezone": "-4UTC",
+      "timezone": "GMT-5",
     ```  
 
 ## Log In a User
