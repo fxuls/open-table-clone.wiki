@@ -296,8 +296,9 @@ Returns the details of a user specified by its id.
         "timezone": "GMT-4"
       },
       "zip_code": 15237,
-      "reservation_notes": "Please inform staff of food allergies",
+      "reservation_notes": "If you require special seating please let us know when you place your reservation.",
       "preview_image_url": "/images/j29a920ldnd0.png"
-    }]
+    }
+    ]
   }
   ```
