@@ -277,7 +277,7 @@ Returns the details of a user specified by its id.
     {
       "id": 1,
       "name": "Amelia's Bakery",
-      "url": "amelias-bakery",
+      "url": "amelias-bakery-dallas",
       "cuisine_type": "Baked Goods"
       "location": {
         "city": "Dallas",
@@ -302,3 +302,63 @@ Returns the details of a user specified by its id.
     ]
   }
   ```
+
+## Get details of a Restaurant from an id
+
+Returns the details of a restaurant specified by its id.
+
+- Require Authentication: `false`
+- Request
+
+  - Method: `GET`
+  - URL: `/restaurants/:restaurantId`
+  - Body: `none`
+
+- Successful Response
+
+  - Status Code: `200`
+  - Headers:
+    - Content-Type: `application/json`
+  - Body:
+
+    ```json
+    {
+      "id": 1,
+      "name": "Amelia's Bakery",
+      "url": "amelias-bakery-dallas",
+      "cuisine_type": "Baked Goods"
+      "location": {
+        "city": "Dallas",
+        "state": "Texas",
+        "timezone": "GMT-5"
+      },
+      "opening_time": "11am",
+      "closing_time": "8pm",
+      "price": 2,
+      "capacity": 40,
+      "address_line_1": "123 Main Street",
+      "address_line_2": "",
+      "location": {
+        "city": "Pittsburgh",
+        "state": "Pennsylvania",
+        "timezone": "GMT-4"
+      },
+      "zip_code": 15237,
+      "reservation_notes": "If you require special seating please let us know when you place your reservation.",
+      "preview_image_url": "/images/j29a920ldnd0.png"
+    }
+    ```
+
+- Error response: Couldn't find a Restaurant with the specified id
+
+  - Status Code: `404`
+  - Headers:
+    - Content-Type: `application/json`
+  - Body:
+
+    ```json
+    {
+      "message": "Restaurant couldn't be found",
+      "statusCode": 404
+    }
+    ```
