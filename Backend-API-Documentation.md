@@ -303,7 +303,7 @@ Returns the details of a user specified by its id.
   }
   ```
 
-## Get details of a Restaurant from an id
+## Get details of a Restaurant from its unique url
 
 Returns the details of a restaurant specified by its id.
 
@@ -311,7 +311,7 @@ Returns the details of a restaurant specified by its id.
 - Request
 
   - Method: `GET`
-  - URL: `/restaurants/:restaurantId`
+  - URL: `/restaurants/:restaurantUrl`
   - Body: `none`
 
 - Successful Response
@@ -349,7 +349,7 @@ Returns the details of a restaurant specified by its id.
     }
     ```
 
-- Error response: Couldn't find a Restaurant with the specified id
+- Error response: Couldn't find a Restaurant with the specified url
 
   - Status Code: `404`
   - Headers:
