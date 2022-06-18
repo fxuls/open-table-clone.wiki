@@ -1,4 +1,4 @@
-All routes will are prefaced with `/api/`
+All routes are prefaced with `/api/`
 
 # Errors
 
