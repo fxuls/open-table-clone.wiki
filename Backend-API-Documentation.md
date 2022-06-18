@@ -1,12 +1,14 @@
+All routes will are prefaced with `/api/`
+
 # Errors
 
 ## Endpoint requires authentication
 Endpoints that require the current user to be logged in.
 - Request: endpoints that require authentication
 - Error Response: Require authentication
-  - Status Code: 401
+  - Status Code: `401`
   - Headers:
-    - Content-Type: application/json
+    - Content-Type: `application/json`
   - Body:
     ```json
     {
@@ -23,14 +25,115 @@ correct role(s) or permission(s).
 - Request: endpoints that require proper authorization
 - Error Response: Require proper authorization
 
-  - Status Code: 403
+  - Status Code: `403`
   - Headers:
-    - Content-Type: application/json
+    - Content-Type: `application/json`
   - Body:
 
     ```json
     {
       "message": "Forbidden",
       "statusCode": 403
+    }
+    ```
+
+# Session
+
+## Get the Current User
+
+Returns information about the current user that is logged in.
+
+- Require Authentication: true
+- Request
+
+  - Method: `GET`
+  - URL: `/session`
+  - Body: `none`
+
+- Successful Response
+
+  - Status Code: `200`
+  - Headers:
+    - Content-Type: `application/json`
+  - Body:
+
+    ```json
+    "id": 1,
+    "first_name": "John",
+    "last_name": "Doe",
+    "email": "john.doe@aol.net",
+    "location": {
+      "city": "Dallas",
+      "state": "Texas",
+      "timezone": "-4UTC",
+    ```  
+
+## Log In a User
+
+Logs in a current user with valid credentials and returns the current user's
+information.
+
+- Require Authentication: false
+- Request
+
+  - Method: `POST`
+  - URL: `/session`
+  - Headers:
+    - Content-Type: `application/json`
+  - Body:
+
+    ```json
+    {
+      "email": "john.doe@aol.net",
+      "password": "secret password"
+    }
+    ```
+
+- Successful Response
+
+  - Status Code: `200`
+  - Headers:
+    - Content-Type: `application/json`
+  - Body:
+
+    ```json
+    {
+      "id": 1,
+      "firstName": "John",
+      "lastName": "Doe",
+      "email": "john.doe@aol.net",
+      "token": ""
+    }
+    ```
+
+- Error Response: Invalid credentials
+
+  - Status Code: `401`
+  - Headers:
+    - Content-Type: `application/json`
+  - Body:
+
+    ```json
+    {
+      "message": "Invalid credentials",
+      "statusCode": 401
+    }
+    ```
+
+- Error response: Body validation errors
+
+  - Status Code: `400`
+  - Headers:
+    - Content-Type: `application/json`
+  - Body:
+
+    ```json
+    {
+      "message": "Validation error",
+      "statusCode": 400,
+      "errors": {
+        "email": "Email is required",
+        "password": "Password is required"
+      }
     }
     ```
