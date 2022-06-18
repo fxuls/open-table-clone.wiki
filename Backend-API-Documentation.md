@@ -450,6 +450,6 @@ Returns all cuisine types and their ids.
       {
         "id": 3,
         "type": "Chinese"
-      },
+      }]
   }
   ```
