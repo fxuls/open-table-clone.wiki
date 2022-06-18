@@ -480,6 +480,6 @@ Get a list of all the possible occasions
         "Date night",
         "Business meal",
         "Celebration"
-       }]
+       ]
     }
     ```
