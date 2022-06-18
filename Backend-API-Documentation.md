@@ -43,7 +43,7 @@ correct role(s) or permission(s).
 
 Returns information about the current user that is logged in.
 
-- Require Authentication: true
+- Require Authentication: `true`
 - Request
 
   - Method: `GET`
@@ -73,7 +73,7 @@ Returns information about the current user that is logged in.
 Logs in a current user with valid credentials and returns the current user's
 information.
 
-- Require Authentication: false
+- Require Authentication: `false`
 - Request
 
   - Method: `POST`
@@ -143,11 +143,11 @@ information.
 Creates a new user, logs them in as the current user, and returns the current
 user's information.
 
-- Require Authentication: false
+- Require Authentication: `false`
 - Request
 
   - Method: `POST`
-  - URL: `/session/signup`
+  - URL: `/users`
   - Headers:
     - Content-Type: `application/json`
   - Body:
@@ -213,3 +213,33 @@ user's information.
       }
     }
     ```
+
+# Users
+
+## Get Details of a User by Id
+
+Returns the details of a user specified by its id.
+
+- Require authentication: `false`
+- Request
+  - Method: `GET`
+  - URL: `/users/:userId`
+  - Body: `none`
+
+- Successful Response
+  - Status Code: `200`
+  - Headers:
+    - Content-Type: `application/json`
+  - Body:
+  ```json
+  {
+    "id": 1,
+    "first_name": "John",
+    "last_name": "Doe",
+    "location": {
+      "city": "Dallas",
+      "state": "Texas",
+      "timezone": "GMT-5"
+    }
+  }
+  ```
