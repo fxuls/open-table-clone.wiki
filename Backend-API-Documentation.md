@@ -364,3 +364,57 @@ Returns the details of a restaurant specified by its id.
       "statusCode": 404
     }
     ```
+
+## Get all Restaurants by Cuisine id
+Get all restaurants who's cuisine id matches the specified cuisineId.
+
+- Require authentication: `false`
+- Request
+  - Method: `GET`
+  - URL: `/restaurants`
+  - Headers:
+    - Content-Type: `application/json`
+  - Body:
+    ```json
+    {
+      "cuisine_id": 1
+    }
+    ```
+
+- Successful Response
+  - Status Code: `200`
+  - Headers:
+    - Content-Type: `application/json`
+  - Body:
+  ```json
+  {
+    "restaurants": [
+    {
+      "id": 1,
+      "name": "Amelia's Bakery",
+      "url": "amelias-bakery-dallas",
+      "cuisine_type": "Baked Goods"
+      "location": {
+        "city": "Dallas",
+        "state": "Texas",
+        "timezone": "GMT-5"
+      },
+      "opening_time": "11am",
+      "closing_time": "8pm",
+      "price": 2,
+      "capacity": 40,
+      "address_line_1": "123 Main Street",
+      "address_line_2": "",
+      "location": {
+        "city": "Pittsburgh",
+        "state": "Pennsylvania",
+        "timezone": "GMT-4"
+      },
+      "zip_code": 15237,
+      "reservation_notes": "If you require special seating please let us know when you place your reservation.",
+      "preview_image_url": "/images/j29a920ldnd0.png",
+      "rating": 4.4
+    }
+    ]
+  }
+  ```
