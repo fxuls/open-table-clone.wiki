@@ -499,8 +499,67 @@ Creates and returns a new reservation.
     {
       "party_size": 2,
       "timeslot_id": 25,
-      "day": "25-May-1993",
+      "day": "31-May-2006",
       "special_request": "Please give the lobster a helicopter tour of the city prior to it being cooked.",
       "occasion_id": 3
+    }
+    ```
+
+- Successful Response
+  - Status Code: `201`
+  - Headers:
+    - Content-Type: `application/json`
+  - Body:
+    ```json
+    {
+      "id": 1,
+      "user_id": 3,
+      "restaurant_id": 1,
+      "timeslot_id": 25,
+      "day": "31-may-2006",
+      "special_request": "Please give the lobster a helicopter tour of the city prior to it being cooked.",
+      "": ""
+    }
+    ```
+
+- Error Response: Couldn't find a restaurant with the specified id
+  - Status Code: `404`
+  - Headers:
+    - Content-Type: `application/json`
+  - Body:
+    ```json
+    {
+      "message": "Restaurant couldn't be found",
+      "status_code": 404
+    }
+    ```
+
+- Error Response: Body validation error
+  - Status Code: `400`
+  - Headers:
+    - Content-Type: `application/json`
+  - Body:
+    ```json
+    {
+      "message": "Validation Error",
+      "status_code": 400,
+      "errors": {
+        "party_size": "Party size must be 1 or greater",
+        "day": "Day must be a valid date",
+        "timeslot_id": "Timeslot id must be valid",
+        "occasion_id": "Occasion id must be valid"
+      }
+    }
+    ```
+
+- Error Response: Restaurant cannot accommodate reservation
+  - Status Code: `400`
+  - Headers:
+    - Content-Type: `application/json`
+  - Body:
+    ```json
+    {
+      "message": "Restaurant cannot accommodate this party size at the specified time",
+      "status_code": 400
     }
     ```
