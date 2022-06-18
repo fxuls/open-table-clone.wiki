@@ -1014,7 +1014,7 @@ Deletes a Review posted by the User specified by id
 
 ```json
 {
-  "message": "Review couldn't be found in favorites",
+  "message": "Review couldn't be found",
   "statusCode": 404
 }
 ```
