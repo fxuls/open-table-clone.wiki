@@ -99,8 +99,8 @@ information.
     ```json
     {
       "id": 1,
-      "firstName": "John",
-      "lastName": "Doe",
+      "first_name": "John",
+      "last_name": "Doe",
       "email": "john.doe@aol.net",
       "token": ""
     }
@@ -116,7 +116,7 @@ information.
     ```json
     {
       "message": "Invalid credentials",
-      "statusCode": 401
+      "status_code": 401
     }
     ```
 
@@ -130,10 +130,86 @@ information.
     ```json
     {
       "message": "Validation error",
-      "statusCode": 400,
+      "status_code": 400,
       "errors": {
         "email": "Email is required",
         "password": "Password is required"
+      }
+    }
+    ```
+
+## Sign Up a User
+
+Creates a new user, logs them in as the current user, and returns the current
+user's information.
+
+- Require Authentication: false
+- Request
+
+  - Method: `POST`
+  - URL: `/session/signup`
+  - Headers:
+    - Content-Type: `application/json`
+  - Body:
+
+    ```json
+    {
+      "first_name": "John",
+      "last_name": "Smith",
+      "email": "john.smith@gmail.com",
+      "password": "secret password"
+    }
+    ```
+
+- Successful Response
+
+  - Status Code: `200`
+  - Headers:
+    - Content-Type: `application/json`
+  - Body:
+
+    ```json
+    {
+      "id": 1,
+      "first_name": "John",
+      "last_name": "Smith",
+      "email": "john.smith@gmail.com",
+      "token": ""
+    }
+    ```
+
+- Error response: User already exists with the specified email
+
+  - Status Code: `403`
+  - Headers:
+    - Content-Type: `application/json`
+  - Body:
+
+    ```json
+    {
+      "message": "User already exists",
+      "status_code": 403,
+      "errors": {
+        "email": "User with that email already exists"
+      }
+    }
+    ```
+
+- Error response: Body validation errors
+
+  - Status Code: `400`
+  - Headers:
+    - Content-Type: `application/json`
+  - Body:
+
+    ```json
+    {
+      "message": "Validation error",
+      "status_code": 400,
+      "errors": {
+        "email": "Invalid email",
+        "first_name": "First Name is required",
+        "last_name": "Last Name is required"
       }
     }
     ```
