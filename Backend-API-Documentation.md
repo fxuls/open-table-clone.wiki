@@ -297,7 +297,8 @@ Returns the details of a user specified by its id.
       },
       "zip_code": 15237,
       "reservation_notes": "If you require special seating please let us know when you place your reservation.",
-      "preview_image_url": "/images/j29a920ldnd0.png"
+      "preview_image_url": "/images/j29a920ldnd0.png",
+      "rating": 4.4
     }
     ]
   }
@@ -345,7 +346,8 @@ Returns the details of a restaurant specified by its id.
       },
       "zip_code": 15237,
       "reservation_notes": "If you require special seating please let us know when you place your reservation.",
-      "preview_image_url": "/images/j29a920ldnd0.png"
+      "preview_image_url": "/images/j29a920ldnd0.png",
+      "rating": 4.4
     }
     ```
 
