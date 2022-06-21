@@ -564,6 +564,67 @@ Creates and returns a new reservation.
     }
     ```
 
+## Get User's Reservations
+Returns a list of the User's reservations
+
+- Require authentication: `true`
+- Request
+  - Method: `GET`
+  - URL: `/my/reservations`
+
+- Successful Response
+  - Status Code: `200`
+  - Headers:
+    - Content-Type: `application/json`
+  - Body:
+    ```json
+    {
+       "reservations": [
+       {
+         "id": 1,
+         "user_id": 3,
+         "restaurant_id": 1,
+         "timeslot_id": 25,
+         "day": "31-may-2006",
+         "special_request": "Please give the lobster a helicopter tour of the city prior to it being cooked.",
+         "review_link": "/reviews/kawjdnawdnkn29ajkwd"
+       }]
+    }
+    ```
+
+## Delete a Reservation
+Delete a reservation by id
+- Require authentication: `true`
+- Require proper authentication: Reservation must belong to the current user
+- Request
+  - Method: `DELETE`
+  - URL: `/reservations/:reservationId`
+  - Body: `none`
+
+- Successful Response
+  - Status Code: `200`
+  - Headers:
+    - Content-Type: `application/json`
+  - Body:
+    ```json
+    {
+      "message": "Successfully deleted reservation",
+      "status_code": 200
+    }
+    ```
+
+- Error Response: Couldn't find a reservation with the specified id
+  - Status Code: `404`
+  - Headers:
+    - Content-Type: `application/json`
+  - Body:
+    ```json
+    {
+      "message": "Reservation couldn't be found",
+      "status_code": 404
+    }
+    ```
+
 # Favorites
 
 ## Get User's Favorite Restaurants
