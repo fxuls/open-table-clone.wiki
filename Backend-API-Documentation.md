@@ -703,7 +703,7 @@ Adds a Restaurant to User's Favorites
 ```json
 {
   "message": "Restaurant couldn't be found",
-  "statusCode": 404
+  "status_code": 404
 }
 ```
 
@@ -726,7 +726,7 @@ Removes a Restaurant from the User's Favorites
  ```json
     {
       "message": "Successfully deleted",
-      "statusCode": 200
+      "status_code": 200
     }
 ```
 
@@ -739,7 +739,7 @@ Removes a Restaurant from the User's Favorites
 ```json
 {
   "message": "Restaurant couldn't be found in favorites",
-  "statusCode": 404
+  "status_code": 404
 }
 ```
 
@@ -841,7 +841,7 @@ Returns the Ratings and Reviews of a Restaurant specified by its id.
 ```json
 {
   "message": "Restaurant couldn't be found",
-  "statusCode": 404
+  "status_code": 404
 }
 ```
 
@@ -903,7 +903,7 @@ Returns the details of a Review with the specified id
 ```json
 {
   "message": "Review couldn't be found",
-  "statusCode": 404
+  "status_code": 404
 }
 ```
 
@@ -951,7 +951,7 @@ Returns the details of a Reservation to use in a Review with the specified Revie
 ```json
 {
   "message": "Reservation couldn't be found",
-  "statusCode": 404
+  "status_code": 404
 }
 ```
 
@@ -1007,7 +1007,7 @@ Creates and Returns a new Review
     ```json
     {
       "message": "Validation error",
-      "statusCode": 400,
+      "status_code": 400,
       "errors": {
         "restaurant": "A restaurant with that id does not exist",
         "overall_rating": "An overall rating is required",
@@ -1069,7 +1069,7 @@ Updates and Returns a User's Review with the specified id
 ```json
 {
   "message": "Review couldn't be found",
-  "statusCode": 404
+  "status_code": 404
 }
 ```
 
@@ -1082,7 +1082,7 @@ Updates and Returns a User's Review with the specified id
     ```json
     {
       "message": "Validation error",
-      "statusCode": 400,
+      "status_code": 400,
       "errors": {
         "restaurant": "A restaurant with that id does not exist",
         "overall_rating": "An overall rating is required",
@@ -1111,7 +1111,7 @@ Deletes a Review posted by the User specified by id
  ```json
     {
       "message": "Successfully deleted review",
-      "statusCode": 200
+      "status_code": 200
     }
 ```
 
@@ -1124,6 +1124,6 @@ Deletes a Review posted by the User specified by id
 ```json
 {
   "message": "Review couldn't be found",
-  "statusCode": 404
+  "status_code": 404
 }
 ```
