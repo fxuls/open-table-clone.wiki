@@ -1031,7 +1031,7 @@ Updates and Returns a User's Review with the specified id
 * Require authentication: `True`
 * Require proper authorization: Review must belong to the current user
 * Request
-  * Method: `POST`
+  * Method: `PUT`
   * URL: `/reviews/:reviewId`
   * Headers: `application/json`
   * Body:
