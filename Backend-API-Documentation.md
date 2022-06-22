@@ -304,7 +304,7 @@ Returns the details of a user specified by its id.
   }
   ```
 
-## Get details of a Restaurant from its unique url
+## Get Details of a Restaurant from its Unique Url
 
 Returns the details of a restaurant specified by its id.
 
