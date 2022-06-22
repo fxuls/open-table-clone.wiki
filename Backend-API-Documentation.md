@@ -907,15 +907,23 @@ Returns the details of a Review with the specified id
 }
 ```
 
-## Get Reservation details to use in a Review with the Review Link
+## Retrieve Reservation details to use in a Review with the Review Link
 
 Returns the details of a Reservation to use in a Review with the specified Review Link URL
 
 * Require authentication: `False`
 * Request
-  * Method: `GET`
-  * URL: `/reviews/:reviewLinkUrl`
-  * Body: `none`
+  * Method: `POST`
+  * URL: `/reviews/new`
+   * Headers:
+    * Content-Type: `application/json`
+  * Body:
+
+```json
+{
+  "url": "kawjdnawdnkn29ajkwd"
+}
+```
 
 * Successful Response
   * Status Code: `200`
