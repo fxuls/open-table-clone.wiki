@@ -33,7 +33,7 @@ correct role(s) or permission(s).
     ```json
     {
       "message": "Forbidden",
-      "statusCode": 403
+      "status_code": 403
     }
     ```
 
@@ -385,7 +385,7 @@ Returns the details of a restaurant specified by its id.
     ```json
     {
       "message": "Restaurant couldn't be found",
-      "statusCode": 404
+      "status_code": 404
     }
     ```
 
