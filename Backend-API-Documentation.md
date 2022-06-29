@@ -47,7 +47,7 @@ Returns information about the current user that is logged in.
 - Request
 
   - Method: `GET`
-  - URL: `/session`
+  - URL: `/auth/session`
   - Body: `none`
 
 - Successful Response
@@ -77,7 +77,7 @@ information.
 - Request
 
   - Method: `POST`
-  - URL: `/session`
+  - URL: `/auth/login`
   - Headers:
     - Content-Type: `application/json`
   - Body:
@@ -147,7 +147,7 @@ user's information.
 - Request
 
   - Method: `POST`
-  - URL: `/users`
+  - URL: `/auth/signup`
   - Headers:
     - Content-Type: `application/json`
   - Body:
@@ -213,6 +213,29 @@ user's information.
       }
     }
     ```
+
+## Logout a User
+Log out a user
+- Require Authentication: `false`
+- Request
+  - Method: `GET/POST`
+  - URL: `/auth/logout`
+  - Headers:
+    - Content-Type: `application/json`
+  - Body: `none`
+
+- Successful Response
+  - Status Code: `200`
+  - Headers:
+    - Content-Type: `application/json`
+  - Body:
+
+    ```json
+    {
+      "message": "User logged out",
+    }
+    ```
+    
 
 # Users
 
