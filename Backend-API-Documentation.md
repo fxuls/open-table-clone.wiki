@@ -647,7 +647,7 @@ Returns a list of the User's reservations
 - Require authentication: `true`
 - Request
   - Method: `GET`
-  - URL: `/my/reservations`
+  - URL: `/reservations/user`
 
 - Successful Response
   - Status Code: `200`
