@@ -329,7 +329,7 @@ Returns the details of a user specified by its id.
 
 ## Get Details of a Restaurant from its Unique Url
 
-Returns the details of a restaurant specified by its id.
+Returns the details of a restaurant specified by its url.
 
 - Require Authentication: `false`
 - Request
@@ -395,15 +395,9 @@ Get all restaurants who's cuisine id matches the specified cuisineId.
 - Require authentication: `false`
 - Request
   - Method: `GET`
-  - URL: `/restaurants`
-  - Headers:
-    - Content-Type: `application/json`
-  - Body:
-    ```json
-    {
-      "cuisine_id": 1
-    }
-    ```
+  - URL: `/restaurants?cuisine_id=1`
+  - Body: None
+    
 
 - Successful Response
   - Status Code: `200`
@@ -417,12 +411,7 @@ Get all restaurants who's cuisine id matches the specified cuisineId.
       "id": 1,
       "name": "Amelia's Bakery",
       "url": "amelias-bakery-dallas",
-      "cuisine_type": "Baked Goods"
-      "location": {
-        "city": "Dallas",
-        "state": "Texas",
-        "timezone": "GMT-5"
-      },
+      "cuisine_type": "Baked Goods",
       "opening_time": "11am",
       "closing_time": "8pm",
       "price": 2,
@@ -430,9 +419,10 @@ Get all restaurants who's cuisine id matches the specified cuisineId.
       "address_line_1": "123 Main Street",
       "address_line_2": "",
       "location": {
-        "city": "Pittsburgh",
-        "state": "Pennsylvania",
-        "timezone": "GMT-4"
+        "city": "Dallas",
+        "id": 9,
+        "state": "Texas",
+        "timezone": "GMT-5"
       },
       "zip_code": 15237,
       "reservation_notes": "If you require special seating please let us know when you place your reservation.",
@@ -449,16 +439,9 @@ Get all restaurants who's location id matches the specified location_id.
 - Require authentication: `false`
 - Request
   - Method: `GET`
-  - URL: `/restaurants`
-  - Headers:
-    - Content-Type: `application/json`
-  - Body:
-    ```json
-    {
-      "location_id": 1
-    }
-    ```
-
+  - URL: `/restaurants?location_id=9`
+  - Body: None
+    
 - Successful Response
   - Status Code: `200`
   - Headers:
@@ -471,12 +454,7 @@ Get all restaurants who's location id matches the specified location_id.
       "id": 1,
       "name": "Amelia's Bakery",
       "url": "amelias-bakery-dallas",
-      "cuisine_type": "Baked Goods"
-      "location": {
-        "city": "Dallas",
-        "state": "Texas",
-        "timezone": "GMT-5"
-      },
+      "cuisine_type": "Baked Goods",
       "opening_time": "11am",
       "closing_time": "8pm",
       "price": 2,
@@ -484,9 +462,10 @@ Get all restaurants who's location id matches the specified location_id.
       "address_line_1": "123 Main Street",
       "address_line_2": "",
       "location": {
-        "city": "Pittsburgh",
-        "state": "Pennsylvania",
-        "timezone": "GMT-4"
+        "city": "Dallas",
+        "id": 9,
+        "state": "Texas",
+        "timezone": "GMT-5"
       },
       "zip_code": 15237,
       "reservation_notes": "If you require special seating please let us know when you place your reservation.",
