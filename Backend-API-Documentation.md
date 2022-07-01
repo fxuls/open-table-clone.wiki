@@ -568,15 +568,16 @@ Creates and returns a new reservation.
 - Require Authentication: `false`
 - Request
   - Method: `POST`
-  - URL: `/restaurants/:restaurantId/reservations`
+  - URL: `/reservations`
   - Headers:
     - Content-Type: `application/json`
   - Body:
     ```json
     {
+      "restaurant_id": 1,
       "party_size": 2,
-      "timeslot_id": 25,
-      "day": "31-May-2006",
+      "timeslot": "18:30:00",
+      "day": "2018-05-29",
       "special_request": "Please give the lobster a helicopter tour of the city prior to it being cooked.",
       "occasion_id": 3
     }
@@ -592,8 +593,8 @@ Creates and returns a new reservation.
       "id": 1,
       "user_id": 3,
       "restaurant_id": 1,
-      "timeslot_id": 25,
-      "day": "31-may-2006",
+      "timeslot": "18:30:00",
+      "day": "2018-05-29",
       "special_request": "Please give the lobster a helicopter tour of the city prior to it being cooked.",
       "review_link": "/reviews/kawjdnawdnkn29ajkwd"
     }
@@ -661,8 +662,8 @@ Returns a list of the User's reservations
          "id": 1,
          "user_id": 3,
          "restaurant_id": 1,
-         "timeslot_id": 25,
-         "day": "31-may-2006",
+         "timeslot": "18:30:00",
+         "day": "2018-05-29",
          "special_request": "Please give the lobster a helicopter tour of the city prior to it being cooked.",
          "review_link": "/reviews/kawjdnawdnkn29ajkwd"
        }]
