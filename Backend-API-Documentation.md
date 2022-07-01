@@ -709,7 +709,9 @@ Returns the list of a User's favorited restaurants.
           "name": "McDonald's",
           "cuisine_type": "Fast Food",
           "rating": 2.5,
+          "price": 2,
           "location": {
+            "id" : 9
             "city": "Dallas",
             "state": "Texas",
             "timezone": "GMT-5"
