@@ -707,7 +707,7 @@ Returns the list of a User's favorited restaurants.
           "id": 1,
           "url": "restaurant-name-location",
           "name": "McDonald's",
-          "cuisine": "Fast Food",
+          "cuisine_type": "Fast Food",
           "rating": 2.5,
           "location": {
             "city": "Dallas",
