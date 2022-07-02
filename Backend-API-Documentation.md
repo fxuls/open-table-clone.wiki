@@ -579,6 +579,18 @@ Creates and returns a new reservation.
     }
     ```
 
+- Error Response: Request body not provided
+  - Status Code: `400`
+  - Headers:
+    - Content-Type: `application/json`
+  - Body:
+    ```json
+    {
+      "message": "Request body is required",
+      "status_code": 400
+    }
+    ```
+
 - Error Response: Couldn't find a restaurant with the specified id
   - Status Code: `404`
   - Headers:
