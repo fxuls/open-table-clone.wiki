@@ -835,7 +835,7 @@ Returns the User's Ratings and Reviews.
 * Require authentication: `True`
 * Request
   * Method: `GET`
-  * URL: `/my/reviews`
+  * URL: `/reviews/user`
   * Body: `none`
 
 * Successful Response
