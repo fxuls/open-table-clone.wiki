@@ -689,7 +689,7 @@ Delete a reservation by id
   - Body:
     ```json
     {
-      "message": "Reservation couldn't be found",
+      "message": "Reservation does not exist",
       "status_code": 404
     }
     ```
