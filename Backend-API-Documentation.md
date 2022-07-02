@@ -682,6 +682,18 @@ Delete a reservation by id
     }
     ```
 
+- Error Response: Reservation does not belong to current user
+  - Status Code: `401`
+  - Headers:
+    - Content-Type: `application/json`
+  - Body:
+    ```json
+    {
+      "message": "No permission to delete this reservation",
+      "status_code": 401
+    }
+    ```
+
 - Error Response: Couldn't find a reservation with the specified id
   - Status Code: `404`
   - Headers:
