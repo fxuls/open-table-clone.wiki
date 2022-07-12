@@ -879,7 +879,7 @@ Returns the Ratings and Reviews of a Restaurant specified by its id.
 * Require authentication: `False`
 * Request
   * Method: `GET`
-  * URL: `/restaurants/:restaurantId/reviews`
+  * URL: `/restaurants/:restaurantUrl/reviews`
   * Body: `none`
 
 * Successful Response
